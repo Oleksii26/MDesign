@@ -1,0 +1,73 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-main;
+  font-weight: 300; // У твоєму макеті Geologica Light (1697 разів) — найчастіший шрифт
+  @include font-size($fz-body, $fz-body-mob);
+  line-height: 1.5;
+  color: $color-dark; // Якщо у _variables.scss назва $color-black — заміни тут на $color-black
+  background-color: $color-white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.title-h1 {
+  font-family: $font-serif;
+  font-weight: 600; // У твоєму макеті Source Serif 4 Regular (1697 разів) — найчастіший шрифт
+  @include font-size($fz-h1, $fz-h1-mob);
+  line-height: 1.2;
+}
+
+.title-h2 {
+  font-family: $font-serif;
+  font-weight: 500; // У твоєму макеті Source Serif 4 Regular (1697 разів) — найчастіший шрифт
+  @include font-size($fz-h2, $fz-h2-mob);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+// Обмежувальний контейнер для контенту
+.container {
+  width: 100%;
+  max-width: 1490px; // Перевір ширину сітки у Figma і підстав своє значення + бокові padding
+  margin: 0 auto;
+  padding: 0 25px;
+
+  @media (max-width: $tablet) {
+    padding: 0 15px;
+  }
+}
+
+// Допоміжний клас для притискання футера до низу сторінки, якщо контенту мало
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  padding-top: 104px; // Висота хедера (у Figma перевір висоту хедера і підстав своє значення)
+  flex: 1 1 auto;
+}
+
+a,
+button {
+  transition: $transition;
+}
+
+.hover-opacity {
+  transition: $transition;
+
+  &:hover {
+    opacity: 0.5;
+  }
+}
+
+svg {
+  fill: currentColor;
+}

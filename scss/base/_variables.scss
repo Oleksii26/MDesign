@@ -1,0 +1,39 @@
+
+// === Брейкпоінти ===
+$tablet: 768px;
+
+// === Кольори ===
+$color-white: #ffffff;
+$color-dark: #0f0f0f;
+$color-gray: #363638;
+$color-gray-light: #f1f4f4;
+
+// === Шрифти ===
+$font-main: 'Geologica', sans-serif;
+$font-serif: 'Source Serif 4', serif;
+
+// === Розміри тексту (Десктоп) ===
+$fz-h1: 50px;
+$fz-h2: 28px;
+$fz-middle: 16px;
+// $fz-banner-big: 40px;
+// $fz-article-banner: 35px;
+
+$fz-card-main: 24px;
+// $fz-card-big: 21px;
+// $fz-card-small: 18px;
+// $fz-card-text: 14px;
+
+$fz-body: 20px;
+$fz-btn: 14px;
+// $fz-tag: 11px;
+
+// === Розміри тексту (Мобілка) ===
+$fz-h1-mob: 30px;
+$fz-h2-mob: 24px;
+$fz-body-mob: 18px;
+// $fz-card-main-mob: 21px;
+// $fz-card-small-mob: 16px;
+
+// === Анімації ===
+$transition: all 0.3s linear;
