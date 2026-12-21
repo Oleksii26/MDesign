@@ -285,14 +285,16 @@ svg {
   top: 98%;
   left: 0;
   background-color: #ffffff;
-  border: 1px solid #0f0f0f;
-  display: none;
   flex-direction: column;
   min-width: 100%;
   z-index: 10;
+  display: flex;
+  max-height: 0;
+  overflow: hidden;
 }
 .header_lang-menu.is-open {
-  display: flex;
+  max-height: 150px;
+  transition: all 0.3s linear;
 }
 .header_lang-option {
   padding: 8px 10px;

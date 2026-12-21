@@ -187,14 +187,16 @@
             top: 98%;
             left: 0;
             background-color: $color-white;
-            border: 1px solid $color-dark;
-            display: none;
             flex-direction: column;
             min-width: 100%;
             z-index: 10;
+            display: flex;
+            max-height: 0;
+            overflow: hidden;
 
             &.is-open {
-                display: flex;
+                max-height: 150px;
+                transition: $transition;
             }
         }
 
