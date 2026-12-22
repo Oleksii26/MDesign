@@ -21,6 +21,7 @@ body {
   font-weight: 600; // У твоєму макеті Source Serif 4 Regular (1697 разів) — найчастіший шрифт
   @include font-size($fz-h1, $fz-h1-mob);
   line-height: 1.2;
+  text-align: center;
 }
 
 .title-h2 {
@@ -51,7 +52,7 @@ body {
 }
 
 .main {
-  padding-top: 104px; // Висота хедера (у Figma перевір висоту хедера і підстав своє значення)
+  padding-top: 80px; // Висота хедера (у Figma перевір висоту хедера і підстав своє значення)
   flex: 1 1 auto;
 }
 

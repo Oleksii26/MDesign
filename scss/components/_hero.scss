@@ -1,0 +1,41 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.hero {
+    padding: 42px 20px 120px;
+
+    &_navigation {
+        display: flex;
+        gap: 47px;
+        margin:0 auto 100px;
+        justify-content: center;
+
+        @include tablet {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 260px;
+            gap: 17px 48px;
+            margin-bottom: 60px;
+
+            & li:last-child {
+                justify-self: flex-end;
+            }
+        }
+
+    }
+    @include tablet {
+        padding: 40px 20px 60px;
+    }
+
+
+
+    &_link {
+        font-size: $fz-btn;
+        text-transform: uppercase;
+
+        &.active {
+            border-bottom: 2px solid $color-dark;
+            padding-bottom: 6px;
+        }
+    }
+}

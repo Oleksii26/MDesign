@@ -1,5 +1,6 @@
 $(function () {
-    $(document).on('click', '[data-menu-toggle]', function () {
+    $(document).on('click', '[data-menu-toggle]', function (e) {
+        e.stopPropagation();
         const $btn = $(this);
         const $nav = $('[data-menu-nav]');
         const $list = $('[data-menu-list]');
@@ -7,6 +8,20 @@ $(function () {
         $btn.toggleClass('is-active');
         $nav.toggleClass('is-open');
         $list.toggleClass('is-open');
+    });
+
+    // Закриття меню при кліку поза [data-menu-list]
+    $(document).on('click', function (e) {
+        const $list = $('[data-menu-list]');
+        if (
+            $list.hasClass('is-open') &&
+            !$(e.target).closest('[data-menu-list]').length &&
+            !$(e.target).closest('[data-menu-toggle]').length
+        ) {
+            $('[data-menu-toggle]').removeClass('is-active');
+            $('[data-menu-nav]').removeClass('is-open');
+            $list.removeClass('is-open');
+        }
     });
 
     // Language dropdown (підтримка кількох екземплярів на сторінці)
@@ -36,10 +51,30 @@ $(function () {
         $('[data-lang-menu]').removeClass('is-open');
     });
 
-    $(document).on('click', function (e) {
+        $(document).on('click', function (e) {
         if (!$(e.target).closest('[data-lang-dropdown]').length) {
             $('[data-lang-toggle]').removeClass('active');
             $('[data-lang-menu]').removeClass('is-open');
         }
+    });
+
+    // Cookie overlay handler
+    const COOKIE_STORAGE_KEY = 'cookieAccepted';
+    const $overlay = $('.overlay');
+
+    if (localStorage.getItem(COOKIE_STORAGE_KEY)) {
+        $overlay.hide();
+        $('body').css('overflow', '');
+    } else {
+        $('body').css('overflow', 'hidden');
+    }
+
+
+    $(document).on('click', '.cookie_close, .cookie_accept, .cookie_reject', function () {
+        localStorage.setItem(COOKIE_STORAGE_KEY, 'true');
+        $overlay.fadeOut(300, function() {
+            $(this).hide();
+        });
+        $('body').css('overflow', '');
     });
 });
