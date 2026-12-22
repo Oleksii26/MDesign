@@ -15,36 +15,53 @@
 </head>
 
 <body>
-<ul class="header_menu-list" data-menu-list>
-                <li><a class="header_menu-link" href="#">HOME 
-                    <svg width="50" height="35">
+    <ul class="header_menu-list" data-menu-list>
+        <li><a class="header_menu-link" href="./index.html">HOME
+                <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">NEWS <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./news.html">NEWS <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">PROJECTS <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./projects.html">PROJECTS <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">PEOPLE <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./people.html">PEOPLE <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">PROFILES <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./profiles.html">PROFILES <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">PORTFOLIO <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./portfolio.html">PORTFOLIO <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">BLOGS <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./blog.html">BLOGS <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">CONTACT <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./contact.html">CONTACT <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-                <li><a class="header_menu-link" href="#">NEWSLETTER <svg width="50" height="35">
+        <li><a class="header_menu-link" href="./newsletter.html">NEWSLETTER <svg width="50" height="35">
                     <use xlink:href="./img/sprite.svg#icon-arrow"></use>
                 </svg></a></li>
-            </ul>
+
+        <li>
+            <div class="header_actions mobile">
+                <div class="header_lang" data-lang-dropdown>
+                    <button class="header_lang-btn" type="button" data-lang-toggle>EN</button>
+                    <div class="header_lang-menu" data-lang-menu>
+                        <button class="header_lang-option" type="button" data-lang-value="IT">IT</button>
+                        <button class="header_lang-option" type="button" data-lang-value="RU">RU</button>
+                        <button class="header_lang-option" type="button" data-lang-value="EN"
+                            style="display: none;">EN</button>
+                    </div>
+                </div>
+                <a class="header_newsletter-link" href="./newsletter.html">
+                    NEWSLETTER
+                </a>
+            </div>
+        </li>
+    </ul>
     <header class="header container">
         <div class="header_box ">
             <div class="header_menu">
@@ -53,9 +70,9 @@
                         <span></span>
                         <span></span>
                     </span>
-                    <span class="header_menu-text">Menu</span>
+                    <span class="header_menu-text desktop">Menu</span>
                 </button>
-                <a class="header_search hover-opacity" href="#">
+                <a class="header_search hover-opacity desktop" href="#">
                     <svg width="20" height="20">
                         <use xlink:href="./img/sprite.svg#icon-search"></use>
                     </svg>
@@ -67,23 +84,30 @@
                     <img class="header_logo-img" src="./img/logo_d.svg" alt="Logo">
                 </a>
             </div>
-                        <div class="header_actions">
+            <div class="header_actions desktop">
                 <div class="header_lang" data-lang-dropdown>
                     <button class="header_lang-btn" type="button" data-lang-toggle>EN</button>
                     <div class="header_lang-menu" data-lang-menu>
-                        <button class="header_lang-option" type="button" data-lang-value="RU">RU</button>
                         <button class="header_lang-option" type="button" data-lang-value="IT">IT</button>
-                        <button class="header_lang-option" type="button" data-lang-value="EN">EN</button>
+                        <button class="header_lang-option" type="button" data-lang-value="RU">RU</button>
+                        <button class="header_lang-option" type="button" data-lang-value="EN"
+                            style="display: none;">EN</button>
                     </div>
                 </div>
-                <a class="header_newsletter-link" href="#">
+                <a class="header_newsletter-link" href="./newsletter.html">
                     NEWSLETTER
                 </a>
-            </div>         
+            </div>
+            <a class="header_search hover-opacity mobile" href="#">
+                <svg width="20" height="20">
+                    <use xlink:href="./img/sprite.svg#icon-search"></use>
+                </svg>
+            </a>
         </div>
+
     </header>
 
-    <main class="main" style="min-height: 800px">
+    <main class="main">
         <section class="hero container">
             <h1 class="title-h1">DESIGNED IN MILAN. READ BY THE WORLD.</h1>
             <p>This 538-Square-Foot Paris Pied-à-Terre Is Designed to Feel Like a Cabinet of Curiosities This
@@ -98,11 +122,73 @@
     </main>
 
     <footer class="footer">
-        <a class="icon-link" href="#">
-            <svg class="icon-you" width="36" height="36">
-                <use xlink:href="./img/sprite.svg#icon-you"></use>
-            </svg>
-        </a>
+        <div class="footer_box container">
+
+
+            <div class="footer_top">
+                <div class="footer_info"><a href="./index.html"><img src="./img/logo_l.svg" alt="logo"></a>
+                    <p class="footer_info-text">Lorem ipsum dolor sit amet consectetur. Curabitur nibh amet nulla
+                        sodales enim fermentum. Elementum nunc ac egestas
+                        sodales tempor. Elementum sed magna orci luctus pharetra in. Facilisis tristique tempor
+                        tincidunt donec posuere mauris.
+                        Auctor aliquam blandit vitae faucibus mauris. Aliquam id faucibus massa tellus morbi quis
+                        bibendum adipiscing morbi.</p>
+                </div>
+                <ul class="footer_nav">
+                    <li><a href="./news.html" class="footer_nav-link">News</a></li>
+                    <li><a href="./portfolio.html" class="footer_nav-link">Portfolio</a></li>
+                    <li><a href="./projects.html" class="footer_nav-link">Projects</a></li>
+                    <li><a href="./blog.html" class="footer_nav-link">Blogs</a></li>
+                    <li><a href="./people.html" class="footer_nav-link">People</a></li>
+                    <li><a href="./contact.html" class="footer_nav-link">Contact</a></li>
+                    <li><a href="./profiles.html" class="footer_nav-link">Profiles</a></li>
+                    <li><a href="./newsletter.html" class="footer_nav-link">Newsletter</a></li>
+                </ul>
+            </div>
+            <div class="footer_bottom">
+                <div class="footer_support">
+                    <h4 class="footer_support-title">Support Milano Design Review</h4>
+                    <a class="footer_support-link" href="#">Support Us</a>
+                </div>
+                <div class="footer_contact">
+                    <ul class="footer_contact-list">
+                        <li class="footer_contact-item">
+                            <a class="footer_contact-link hover-opacity" href="#" target="_blank">
+                                <svg width="35" height="35">
+                                    <use xlink:href="./img/sprite.svg#icon-facebook"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="footer_contact-item">
+                            <a class="footer_contact-link hover-opacity" href="#" target="_blank">
+                                <svg width="35" height="35">
+                                    <use xlink:href="./img/sprite.svg#icon-insta"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="footer_contact-item">
+                            <a class="footer_contact-link hover-opacity" href="#" target="_blank">
+                                <svg width="35" height="35">
+                                    <use xlink:href="./img/sprite.svg#icon-you"></use>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="footer_contact-item">
+                            <a class="footer_contact-link hover-opacity" href="#" target="_blank">
+                                <svg width="35" height="35">
+                                    <use xlink:href="./img/sprite.svg#icon-pint"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="footer_legal">
+                        <a class="footer_legal-link hover-opacity" href="./terms.html">Terms of use</a>
+                        <a class="footer_legal-link hover-opacity" href="./policy.html">Privacy policy</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </footer>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"

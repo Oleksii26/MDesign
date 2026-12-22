@@ -1,4 +1,140 @@
+@use '../base/mixins' as *;
 @use '../base/variables' as *;
+
 .footer {
     background: $color-dark;
+    color: $color-white;
+
+    &_box {
+        padding: 130px 20px 86px;
+
+        @include tablet {
+            padding: 60px 20px;
+        }
+    }
+
+    &_top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 40px;
+        padding-bottom: 60px;
+        border-bottom: 1px solid rgba($color-white, 0.5);
+
+        @include tablet {
+            flex-direction: column;
+            padding-bottom: 30px;
+        }
+    }
+
+    &_info {
+        max-width: 580px;
+
+        img {
+            margin-bottom: 45px;
+            max-width: 300px;
+            width: 100%;
+        }
+
+        @include tablet {
+            max-width: 100%;
+            border-bottom: 1px solid rgba($color-white, 0.5);
+            padding-bottom: 30px;
+
+            img {
+                margin: 0 auto 45px;
+            }
+        }
+    }
+
+    &_info-text {
+        font-family: $font-serif;
+        @include font-size($fz-middle, $fz-btn);
+
+        @include tablet {
+            text-align: center;
+
+        }
+    }
+
+    &_nav {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        column-gap: 114px;
+        row-gap: 16px;
+
+        &-link {
+            @include hover-underline;
+        }
+
+        @include tablet {
+            margin: auto;
+            font-size: $fz-body-mob;
+        }
+    }
+
+    &_bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-top: 50px;
+
+        @include tablet {
+            padding-top: 30px;
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+    &_support {
+        &-title {
+            margin-bottom: 24px;
+            font-size: $fz-h2-mob;
+            font-family: $font-serif;
+            font-weight: 300;
+
+            @include tablet {
+                margin-bottom: 18px;
+            }
+        }
+
+        &-link {
+            @include btn($color-white, $color-dark, rgba($color-white, 0.85), $color-dark, $color-white);
+
+            @include tablet {
+                display: flex;
+                width: max-content;
+                justify-content: center;
+                margin: auto;
+            }
+        }
+
+        @include tablet {
+            margin-bottom: 50px;
+        }
+
+    }
+
+    &_contact {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 50px;
+
+        &-list {
+            display: flex;
+            align-items: center;
+            gap: 65px;
+        }
+    }
+
+    &_legal {
+        display: flex;
+        gap: 47px;
+        font-size: $fz-btn;
+
+        @include tablet {
+            margin: auto;
+        }
+    }
 }

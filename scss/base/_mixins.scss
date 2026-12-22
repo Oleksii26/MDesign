@@ -1,20 +1,17 @@
 @use 'variables' as *;
 
-// Флекс по центру (по горизонталі та вертикалі)
 @mixin flex-center {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-// Флекс по краях (space-between + вирівнювання по вертикалі)
 @mixin flex-between {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-// Флекс-колонка з опціональним відступом
 @mixin flex-col($gap: 0) {
     display: flex;
     flex-direction: column;
@@ -24,7 +21,6 @@
     }
 }
 
-// Абсолютне центрування (не забудь додати position: relative батьківському блоку)
 @mixin abs-center {
     position: absolute;
     top: 50%;
@@ -32,7 +28,6 @@
     transform: translate(-50%, -50%);
 }
 
-// Розтягнути блок на 100% батьківського контейнера (для оверлеїв, фонових картинок)
 @mixin abs-full {
     position: absolute;
     inset: 0;
@@ -40,7 +35,6 @@
     height: 100%;
 }
 
-// Обрізка тексту в N рядків із трикрапкою (зручно для карток новин/товарів)
 @mixin line-clamp($lines: 2) {
     display: -webkit-box;
     -webkit-line-clamp: $lines;
@@ -48,13 +42,78 @@
     overflow: hidden;
 }
 
+@mixin hover-underline($offset: 8px) {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: $offset;
+    transition: $transition;
+
+    &:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
 @mixin font-size($desktop, $mobile: null) {
     font-size: $desktop;
 
     @if $mobile {
-        @media (max-width: $tablet) { // твоя змінна $tablet: 768px
-            // твоя змінна $mobile: 768px
+        @media (max-width: $tablet) {
             font-size: $mobile;
+        }
+    }
+}
+
+@mixin hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@mixin btn($bg: $color-dark, $color: $color-white, $hover-bg: transparent, $hover-color: $bg, $border-color: $bg) {
+    padding: 10px 26px;
+    background-color: $bg;
+    color: $color;
+    border: 1px solid $border-color;
+    font-family: $font-main;
+    font-size: $fz-btn;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: $transition;
+
+    @include hover {
+        background-color: $hover-bg;
+        color: $hover-color;
+    }
+}
+
+@mixin tablet {
+    @media (max-width: $tablet) {
+        @content;
+    }
+}
+
+@mixin mobile {
+    @media (max-width: $mobile) {
+        @content;
+    }
+}
+
+@mixin hover {
+
+    @media (hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+
+    @media (hover: none) {
+        &:active {
+            @content;
         }
     }
 }
