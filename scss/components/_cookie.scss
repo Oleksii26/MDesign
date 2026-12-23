@@ -48,7 +48,7 @@
     &_reject {
         @include btn($bg: transparent,
             $color: $color-dark,
-            $hover-bg: rgba($color-dark, 0.15), // або твоя змінна червоного кольору
+            $hover-bg: rgba($color-dark, 0.15), 
             $hover-color: $color-dark,
             $border-color: $color-dark );
     }

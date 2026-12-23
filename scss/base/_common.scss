@@ -30,6 +30,18 @@ body {
   @include font-size($fz-h2, $fz-h2-mob);
   font-style: italic;
   line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+
+
+  &::after {
+    content: "";
+    flex: 1 1 auto; // розтягує лінію на всю доступну ширину
+    height: 1px;
+    background-color: rgba($color-gray, 0.4) ; // або твоя змінна $border-main
+  }
 }
 
 // Обмежувальний контейнер для контенту

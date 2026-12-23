@@ -1,0 +1,57 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.list {
+    margin-bottom: 130px;
+
+    @include tablet {
+        overflow: hidden;
+    }
+
+    &_grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+
+        @include tablet {
+            display: block; 
+
+            .slick-list {
+                overflow: visible; 
+            }
+
+            .slick-slide {
+                width: 78vw; 
+                margin-right: 16px; 
+            }
+        }
+    }
+
+    &_item {
+        @include flex-col(20px)
+    }
+
+    &_title {
+        font-family: $font-serif;
+        font-weight: 400;
+        @include font-size(21px, $fz-body-mob);
+        @include hover-underline(2px);
+        @include line-clamp(4);
+    }
+
+    &_tag {
+        @include btn($bg: transparent,
+            $color: $color-dark,
+            $hover-bg: rgba($color-dark, 0.15),
+            $hover-color: $color-dark,
+            $border-color: rgba($color-dark, 0.3));
+    }
+
+    &_img {
+        width: 100%;
+    }
+
+    .slick-initialized .slick-slide {
+        display: grid;
+    }
+}

@@ -73,6 +73,7 @@
 }
 
 @mixin btn($bg: $color-dark, $color: $color-white, $hover-bg: transparent, $hover-color: $bg, $border-color: $bg) {
+    display: inline-block;
     padding: 10px 26px;
     background-color: $bg;
     color: $color;

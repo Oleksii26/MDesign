@@ -1,3 +1,4 @@
+// header
 $(function () {
     $(document).on('click', '[data-menu-toggle]', function (e) {
         e.stopPropagation();
@@ -78,3 +79,92 @@ $(function () {
         $('body').css('overflow', '');
     });
 });
+
+
+// list slider
+function initListSliders() {
+    $('[data-list-slider]').each(function () {
+        const $slider = $(this);
+
+        if ($(window).width() <= 768) {
+            if (!$slider.hasClass('slick-initialized')) {
+                $slider.slick({
+                    mobileFirst: true,
+                    slidesToShow: 1.25,
+                    slidesToScroll: 1,
+                    arrows: false,
+                    dots: false,
+                    infinite: false,
+                    responsive: [
+                        {
+                            breakpoint: 768,
+                            settings: 'unslick'
+                        }
+                    ]
+                });
+            }
+        } else {
+            if ($slider.hasClass('slick-initialized')) {
+                $slider.slick('unslick');
+            }
+        }
+    });
+}
+
+$(document).ready(function () {
+    initListSliders();
+});
+
+$(window).on('resize', function () {
+    initListSliders();
+});
+
+// feauter slider
+$(document).ready(function () {
+    $('[data-featured]').each(function () {
+        const $section = $(this);
+        const $slider = $section.find('[data-featured-slider]');
+        const $nums = $section.find('[data-slide-to]');
+
+        $slider.slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            arrows: false,
+            dots: false,
+            fade: true, // плавна зміна слайдів як у редакційних проєктах
+            speed: 400
+        });
+
+        // Оновлення активного номера при зміні слайду
+        $slider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+            $nums.each(function () {
+                $(this).toggleClass('active', $(this).data('slide-to') === nextSlide);
+            });
+        });
+
+    });
+
+    // Клік по стрілці "Назад"
+    $(document).on('click', '[data-featured-prev]', function () {
+        $(this).closest('[data-featured]').find('[data-featured-slider]').slick('slickPrev');
+    });
+
+    // Клік по стрілці "Вперед"
+    $(document).on('click', '[data-featured-next]', function () {
+        $(this).closest('[data-featured]').find('[data-featured-slider]').slick('slickNext');
+    });
+
+    // Клік по номеру слайду (01, 02, 03, 04)
+    $(document).on('click', '[data-slide-to]', function () {
+        const index = $(this).data('slide-to');
+        $(this).closest('[data-featured]').find('[data-featured-slider]').slick('slickGoTo', index);
+    });
+});
+
+
+
+
+
+
+
+
