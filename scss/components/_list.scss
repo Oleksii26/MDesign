@@ -2,6 +2,12 @@
 @use '../base/variables' as *;
 
 .list {
+    padding-top: 131px;
+
+    @include tablet {
+        padding-top: 90px;
+    }
+
     margin-bottom: 130px;
 
     @include tablet {
@@ -14,15 +20,15 @@
         gap: 32px;
 
         @include tablet {
-            display: block; 
+            display: block;
 
             .slick-list {
-                overflow: visible; 
+                overflow: visible;
             }
 
             .slick-slide {
-                width: 78vw; 
-                margin-right: 16px; 
+                width: 78vw;
+                margin-right: 16px;
             }
         }
     }

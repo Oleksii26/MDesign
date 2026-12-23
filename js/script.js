@@ -52,7 +52,7 @@ $(function () {
         $('[data-lang-menu]').removeClass('is-open');
     });
 
-        $(document).on('click', function (e) {
+    $(document).on('click', function (e) {
         if (!$(e.target).closest('[data-lang-dropdown]').length) {
             $('[data-lang-toggle]').removeClass('active');
             $('[data-lang-menu]').removeClass('is-open');
@@ -63,17 +63,17 @@ $(function () {
     const COOKIE_STORAGE_KEY = 'cookieAccepted';
     const $overlay = $('.overlay');
 
-    if (localStorage.getItem(COOKIE_STORAGE_KEY)) {
-        $overlay.hide();
-        $('body').css('overflow', '');
-    } else {
+    if (!localStorage.getItem(COOKIE_STORAGE_KEY)) {
+        $overlay.show(); // показуємо тільки якщо немає запису
         $('body').css('overflow', 'hidden');
+    } else {
+        $('body').css('overflow', '');
     }
 
 
     $(document).on('click', '.cookie_close, .cookie_accept, .cookie_reject', function () {
         localStorage.setItem(COOKIE_STORAGE_KEY, 'true');
-        $overlay.fadeOut(300, function() {
+        $overlay.fadeOut(300, function () {
             $(this).hide();
         });
         $('body').css('overflow', '');
@@ -160,6 +160,118 @@ $(document).ready(function () {
         $(this).closest('[data-featured]').find('[data-featured-slider]').slick('slickGoTo', index);
     });
 });
+
+// secelction slider
+$(document).ready(function () {
+    $('[data-selection-slider]').each(function () {
+        const $slider = $(this);
+
+        // Встановлюємо активний клас при ініціалізації
+        $slider.on('init', function (event, slick) {
+            setActiveSlides($slider, slick.currentSlide, slick.slideCount);
+        });
+
+        // Синхронно перемикаємо клас на реальному слайді і на клонах до початку руху
+        $slider.on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+            setActiveSlides($slider, nextSlide, slick.slideCount);
+        });
+
+        $slider.slick({
+            centerMode: true,
+            centerPadding: '28%',
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            infinite: true,
+            autoplay: true,
+            autoplaySpeed: 3000,
+            speed: 600,
+            arrows: false,
+            dots: false,
+            focusOnSelect: true,
+            pauseOnHover: false,
+            pauseOnFocus: false,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: {
+                        centerPadding: '18%'
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        centerPadding: '12%'
+                    }
+                }
+            ]
+        });
+
+        $slider.slick('slickPlay');
+    });
+
+    function setActiveSlides($slider, targetIndex, count) {
+        $slider.find('.selection_slide').each(function () {
+            const idx = $(this).data('slick-index');
+            // Вираховуємо реальний індекс навіть для від'ємних та дубльованих клонів Slick
+            const normalizedIdx = ((idx % count) + count) % count;
+            $(this).toggleClass('is-active', normalizedIdx === targetIndex);
+        });
+    }
+});
+
+// portfolio
+$(document).ready(function () {
+    $('[data-portfolio]').each(function () {
+        const $section = $(this);
+        const $bgs = $section.find('.portfolio_bg');
+        const $cards = $section.find('.portfolio_card');
+        const $tabs = $section.find('[data-portfolio-tab]');
+        const $progress = $section.find('[data-portfolio-progress]');
+        const total = $tabs.length;
+        const duration = 5000;
+
+        let currentIndex = 0;
+        let timer = null;
+
+        function restartProgress() {
+            $progress.removeClass('is-running');
+            void $progress[0].offsetWidth;
+            $progress.addClass('is-running');
+        }
+
+        function goToSlide(index) {
+            currentIndex = (index + total) % total;
+
+            $bgs.removeClass('active').eq(currentIndex).addClass('active');
+            $cards.removeClass('active').eq(currentIndex).addClass('active');
+            $tabs.removeClass('active').eq(currentIndex).addClass('active');
+
+            restartProgress();
+        }
+
+        function startAutoPlay() {
+            clearInterval(timer);
+            restartProgress();
+
+            timer = setInterval(function () {
+                goToSlide(currentIndex + 1);
+            }, duration);
+        }
+
+        $section.on('click', '[data-portfolio-tab]', function () {
+            const index = Number($(this).data('portfolio-tab'));
+            goToSlide(index);
+            startAutoPlay();
+        });
+
+        startAutoPlay();
+    });
+});
+
+
+
+
+
 
 
 

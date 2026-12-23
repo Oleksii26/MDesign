@@ -1,0 +1,237 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+@keyframes progressFill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.portfolio {
+    position: relative;
+    min-height: 760px;
+    display: flex;
+    flex-direction: column;
+    color: $color-white;
+    overflow: hidden;
+
+    @include tablet {
+        min-height: 620px;
+    }
+
+    &_bgs {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.55) 100%);
+            z-index: 2;
+        }
+    }
+
+    &_bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+        z-index: 1;
+
+        &.active {
+            opacity: 1;
+        }
+    }
+
+    &_container {
+        position: relative;
+        z-index: 3;
+        flex: 1 1 auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-top: 60px;
+        padding-bottom: 75px;
+
+        @include tablet {
+            padding-bottom: 60px;
+        }
+    }
+
+    &_heading {
+        font-family: $font-serif;
+        @include font-size($fz-h1, $fz-h1-mob);
+        font-weight: 600;
+        text-align: center;
+        color: $color-white;
+    }
+
+    &_bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+
+        @include tablet {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 28px;
+        }
+    }
+
+    &_cards {
+        position: relative;
+        width: 100%;
+        max-width: 700px;
+        background-color: $color-white;
+        color: $color-dark;
+        padding: 35px;
+
+        @include tablet {
+            max-width: 100%;
+            padding: 28px 24px;
+        }
+    }
+
+    &_card {
+        display: none;
+        animation: fadeInCard 0.5s ease;
+
+        &.active {
+            display: block;
+        }
+    }
+
+    &_title {
+        font-family: $font-serif;
+        @include font-size($fz-card-main, $fz-card-big);
+        line-height: 1.3;
+        font-weight: 400;
+        margin-bottom: 35px;
+        @include hover-underline($offset: 2px);
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    }
+
+    &_tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    &_tag {
+        @include btn($bg: transparent,
+            $color: $color-dark,
+            $hover-bg: rgba($color-dark, 0.15),
+            $hover-color: $color-dark,
+            $border-color: rgba($color-dark, 0.3));
+    }
+
+    &_aside {
+        width: 100%;
+        max-width: 380px;
+
+        @include tablet {
+            max-width: 100%;
+        }
+    }
+
+    &_nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 32px;
+        row-gap: 14px;
+        margin-bottom: 32px;
+
+        @include tablet {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 16px;
+        }
+    }
+
+    &_nav-item {
+        background: none;
+        border: none;
+        padding: 0 0 2px;
+        justify-self: start;
+        text-align: left;
+        color: rgba($color-white, 0.7);
+        font-family: $font-main;
+        @include font-size($fz-middle, $fz-btn);
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+
+        @include tablet {
+            flex-shrink: 0;
+            display: none;
+
+            &.active,
+            &.active+.portfolio_nav-item {
+                display: inline-block;
+            }
+
+            .portfolio_nav:has(.portfolio_nav-item:last-child.active) &:first-child {
+                display: inline-block;
+            }
+        }
+
+        &:hover {
+            color: $color-white;
+        }
+
+        &.active {
+            color: $color-white;
+            border-bottom-color: $color-white;
+        }
+    }
+
+    &_progress {
+        position: relative;
+        width: 100%;
+        height: 2px;
+        background-color: rgba($color-white, 0.3);
+        overflow: hidden;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: $color-white;
+            transform: scaleX(0);
+            transform-origin: left center;
+        }
+
+        &.is-running::after {
+            animation: progressFill 5s linear forwards;
+        }
+    }
+}

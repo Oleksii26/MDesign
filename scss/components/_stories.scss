@@ -1,12 +1,7 @@
 @use '../base/mixins' as *;
 @use '../base/variables' as *;
 
-.stories {
-    margin-bottom: 131px;
-
-    @include tablet {
-        margin-bottom: 90px;
-    }
+.stories {   
 
     &_grid {
         display: grid;
