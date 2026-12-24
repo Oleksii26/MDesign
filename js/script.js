@@ -268,6 +268,88 @@ $(document).ready(function () {
     });
 });
 
+// form
+
+$(function () {
+    // Відкриття / закриття кастомного селекту
+    $(document).on('click', '[data-select-btn]', function (e) {
+        e.stopPropagation();
+        const $select = $(this).closest('[data-select]');
+        const $text = $select.find('[data-select-text]');
+        const $input = $select.find('[data-select-input]');
+        const isOpening = !$select.hasClass('is-open');
+
+        // Закриваємо інші селекти, якщо є
+        $('[data-select]').not($select).removeClass('is-open');
+
+        $select.toggleClass('is-open');
+
+        if (isOpening) {
+            // При відкритті показуємо підказку "Choose Area", як у макеті
+            $text.text('Choose Area');
+        } else {
+            // Якщо закрили без вибору — повертаємо обране значення або дефолтний плейсхолдер
+            const currentVal = $input.val();
+            $text.text(currentVal || $text.data('placeholder'));
+        }
+    });
+
+    // Вибір пункту зі списку
+    $(document).on('click', '[data-select-item]', function () {
+        const $item = $(this);
+        const $select = $item.closest('[data-select]');
+        const value = $item.text().trim();
+
+        $select.find('[data-select-input]').val(value);
+        $select.find('[data-select-text]').text(value);
+        $select.removeClass('is-open is-error');
+    });
+
+    // Закриття селекту при кліку поза ним
+    $(document).on('click', function (e) {
+        if (!$(e.target).closest('[data-select]').length) {
+            $('[data-select].is-open').each(function () {
+                const $select = $(this);
+                const $text = $select.find('[data-select-text]');
+                const currentVal = $select.find('[data-select-input]').val();
+
+                $select.removeClass('is-open');
+                $text.text(currentVal || $text.data('placeholder'));
+            });
+        }
+    });
+
+    // Перевірка порожніх полів при відправці форми (підсвітка червоною рамкою, як у макеті)
+    $(document).on('submit', '[data-newsletter-form]', function (e) {
+        let isValid = true;
+        const $form = $(this);
+
+        $form.find('[required]').each(function () {
+            const $field = $(this);
+            const $wrapper = $field.closest('.newsletter_field');
+
+            if ($field.attr('type') === 'checkbox') {
+                if (!$field.is(':checked')) isValid = false;
+            } else if (!$field.val().trim()) {
+                $wrapper.addClass('is-error');
+                isValid = false;
+            } else {
+                $wrapper.removeClass('is-error');
+            }
+        });
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+
+    // Зняття помилки при введенні тексту
+    $(document).on('input', '.newsletter_input', function () {
+        $(this).closest('.newsletter_field').removeClass('is-error');
+    });
+});
+
+
 
 
 

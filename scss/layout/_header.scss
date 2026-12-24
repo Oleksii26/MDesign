@@ -6,19 +6,22 @@
 .header {
     position: fixed;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    max-width: 100vw;
     background-color: $color-white;
     z-index: 10;
+    width: 100%;
 
 
     &_box {
         @include flex-between;
         border-bottom: 1px solid $color-gray;
-        padding: 25px 0;
+        padding-top: 25px;
+        padding-bottom: 25px;
 
         @include tablet {
-            padding: 20px 0;
+            padding-top: 20px;
+                padding-bottom: 20px;
         }
     }
 
@@ -127,6 +130,7 @@
             padding-right: 122px;
             transition: $transition;
             @include hide-scrollbar;
+            z-index: 100;
 
             overflow: hidden;
 

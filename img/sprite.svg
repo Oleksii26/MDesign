@@ -25,5 +25,15 @@
 <symbol id="icon-you" viewBox="0 0 45 32">
 <path   d="M43.493 4.804c-0.253-0.93-0.749-1.779-1.438-2.46s-1.547-1.172-2.489-1.423c-3.465-0.921-17.357-0.921-17.357-0.921s-13.891 0-17.357 0.916c-0.942 0.25-1.8 0.741-2.49 1.422s-1.185 1.53-1.437 2.461c-0.927 3.428-0.927 10.577-0.927 10.577s0 7.149 0.927 10.572c0.511 1.89 2.018 3.379 3.926 3.883 3.465 0.921 17.357 0.921 17.357 0.921s13.891 0 17.357-0.921c1.914-0.504 3.416-1.993 3.926-3.883 0.927-3.423 0.927-10.572 0.927-10.572s0-7.149-0.927-10.572zM17.798 21.938v-13.124l11.502 6.513-11.502 6.611z"></path>
 </symbol>
+<symbol id="icon-check" viewBox="0 0 36 32">
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="4" d="M2 14.444l13.714 15.556 18.286-28"></path>
+</symbol>
+<symbol id="icon-plus" viewBox="0 0 32 32">
+<path stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="2.1333" d="M0 16.342h32"></path>
+<path stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="2.1333" d="M16.34 0v32"></path>
+</symbol>
+<symbol id="icon-select" viewBox="0 0 60 32">
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="4" d="M58 30l-28-28-28 28"></path>
+</symbol>
 </defs>
 </svg>

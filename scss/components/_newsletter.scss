@@ -1,0 +1,303 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.newsletter {
+    position: relative;
+    padding: 100px 0;
+    background: linear-gradient(rgba($color-dark, 0.77), rgba($color-dark, 0.77)),
+        url('../img/form-bg.jpg') no-repeat center / cover;
+    color: $color-white;
+    text-align: center;
+
+    @include tablet {
+        padding: 60px 0;
+    }
+
+    &_title {
+        max-width: 700px;
+        margin: 0 auto 55px;
+        font-family: $font-serif;
+        @include font-size($fz-article-banner, $fz-card-main);
+        font-weight: 400;
+        line-height: 1.3;
+
+        span {
+            font-style: italic;
+        }
+
+        @include tablet {
+            margin-bottom: 40px;
+        }
+    }
+
+    &_form {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    &_row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+
+        @include tablet {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &_field {
+        position: relative;
+        text-align: left;
+
+        // Стан помилки валідації
+        &.is-error {
+
+            .newsletter_input,
+            .newsletter_select-btn {
+                border-color: #d9383a;
+            }
+
+            .newsletter_error {
+                display: block;
+            }
+        }
+    }
+
+    &_input {
+        width: 100%;
+        height: 46px;
+        padding: 0 16px;
+        background-color: rgba($color-white, 0.35);
+        backdrop-filter: blur(4px);
+        border: 1px solid transparent;
+        transition: $transition;
+
+        &::placeholder {
+            color: rgba($color-white, 0.85);
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $color-white;
+            background-color: rgba($color-white, 0.45);
+        }
+
+        @include tablet {
+            font-size: $fz-middle;
+        }
+    }
+
+    &_error {
+        display: none;
+        margin-top: 4px;
+        font-size: 11px;
+        color: #ff4d4f;
+        position: absolute;
+        left: 0;
+        bottom: -20px;
+    }
+
+    // === Кастомний випадаючий список ===
+    &_select {
+
+        &-icon {
+            fill: none !important;
+            stroke: currentColor;
+            transform: rotate(180deg);
+        }
+
+        &.is-open {
+            .newsletter_select-btn {
+                background-color: rgba($color-white, 0.45);
+            }
+
+            .newsletter_select-text {
+                color: rgba($color-white, 0.65);
+            }
+
+            .newsletter_select-icon {
+                transform: rotate(0);
+
+            }
+
+            .newsletter_select-list {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+        }
+    }
+
+    &_select-btn {
+        width: 100%;
+        height: 46px;
+        padding: 0 16px;
+        @include flex-between;
+        background-color: rgba($color-white, 0.35);
+        backdrop-filter: blur(4px);
+        border: 1px solid transparent;
+        color: $color-white;
+        transition: $transition;
+
+        &:hover {
+            opacity: 1; // Скасовуємо глобальний hover-opacity
+        }
+    }
+
+    &_select-icon {
+        fill: currentColor;
+        transition: $transition;
+    }
+
+    &_select-list {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        width: 100%;
+        padding: 14px 0;
+        background-color: $color-white;
+        color: $color-dark;
+        z-index: 20;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: $transition;
+        box-shadow: 0 10px 25px rgba($color-dark, 0.15);
+    }
+
+    &_select-item {
+        padding: 9px 20px;
+        font-size: $fz-btn;
+        cursor: pointer;
+        transition: $transition;
+
+        &:hover {
+            background-color: $color-gray-light;
+        }
+    }
+
+    // === Чекбокс ===
+    &_agree {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 4px auto;
+        font-size: 12px;
+        color: rgba($color-white, 0.9);
+        cursor: pointer;
+
+        a {
+            text-decoration: underline;
+        }
+    }
+
+    &_checkbox {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+
+        // При активації показуємо SVG-галочку
+        &:checked+.newsletter_checkbox-box {
+            background-color: $color-white; // Білий фон квадратика, щоб чорну галочку було чітко видно
+
+            svg {
+                opacity: 1;
+            }
+        }
+    }
+
+    &_checkbox-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 14px;
+        height: 14px;
+        border: 1px solid $color-white;
+        flex-shrink: 0;
+        transition: $transition;
+
+        svg {
+            width: 10px; // Піджени розмір галочки під квадратик 14x14
+            height: 10px;
+            color: $color-dark; // Задає чорний колір для stroke="currentColor" або fill="currentColor"
+            fill: currentColor;
+            opacity: 0;
+            transition: $transition;
+            fill: none !important;
+            stroke: currentColor;
+        }
+    }
+
+    &_submit {
+        align-self: center;
+        @include btn($color-white, $color-dark, rgba($color-white, 0.85), $color-dark, $color-white);
+    }
+
+    // === Світла версія секції (модифікатор) ===
+    &--light {
+        background: $color-white;
+        color: $color-dark;
+
+        .newsletter_input,
+        .newsletter_select-btn {
+            background-color: $color-white;
+            backdrop-filter: none;
+            border: 1px solid rgba($color-dark, 0.3); // або $border-main
+            color: $color-dark;
+
+            &:focus {
+                border-color: $color-dark;
+                background-color: $color-white;
+            }
+        }
+
+        .newsletter_input::placeholder {
+            color: $color-gray;
+        }
+
+        .newsletter_select {
+            &.is-open {
+                .newsletter_select-btn {
+                    background-color: $color-white;
+                    border-color: $color-dark;
+                }
+
+                .newsletter_select-text {
+                    color: $color-gray;
+                }
+            }
+        }
+
+        .newsletter_select-list {
+            border: 1px solid rgba($color-dark, 0.3);
+            box-shadow: none; // або залиш легку тінь за макетом
+        }
+
+        .newsletter_agree {
+            color: $color-dark;
+        }
+
+        .newsletter_checkbox-box {
+            border-color: $color-dark;
+        }
+
+        .newsletter_checkbox:checked+.newsletter_checkbox-box {
+            background-color: $color-dark;
+
+            svg {
+                color: $color-white; // Біла галочка на темному квадратику (або залиш $color-white фоном і $color-dark галочкою)
+            }
+        }
+
+        .newsletter_submit {
+            @include btn($color-dark, $color-white, rgba($color-dark, 0.85), $color-white, $color-dark);
+        }
+    }
+}
