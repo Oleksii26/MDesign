@@ -349,6 +349,98 @@ $(function () {
     });
 });
 
+// search
+
+$(document).on('input', '[data-search-input]', function () {
+    const $input = $(this);
+    const $clearBtn = $input.closest('[data-search-form]').find('[data-search-clear]');
+
+    $clearBtn.toggleClass('is-visible', $input.val().trim().length > 0);
+});
+
+$(document).on('click', '[data-search-clear]', function () {
+    const $form = $(this).closest('[data-search-form]');
+    const $input = $form.find('[data-search-input]');
+
+    $input.val('').trigger('input').focus();
+});
+
+$(document).on('click', '[data-sort-trigger]', function (e) {
+    e.stopPropagation();
+    const $select = $(this).closest('[data-sort-select]');
+    const isOpen = $select.hasClass('is-open');
+
+    $('[data-sort-select]').removeClass('is-open').find('[data-sort-trigger]').attr('aria-expanded', 'false');
+
+    if (!isOpen) {
+        $select.addClass('is-open');
+        $(this).attr('aria-expanded', 'true');
+    }
+});
+
+// select search
+$(document).on('click', '[data-sort-option]', function () {
+    const $option = $(this);
+    const $select = $option.closest('[data-sort-select]');
+    const value = $option.data('value');
+    const label = $option.text().trim();
+
+    $select.find('[data-sort-current]').text(label);
+    $select.find('[data-sort-input]').val(value).trigger('change');
+    $select.find('[data-sort-option]').removeClass('is-active');
+    $option.addClass('is-active');
+
+    $select.removeClass('is-open').find('[data-sort-trigger]').attr('aria-expanded', 'false');
+});
+
+// Закриття при кліку поза селектом
+$(document).on('click', function (e) {
+    if (!$(e.target).closest('[data-sort-select]').length) {
+        $('[data-sort-select]').removeClass('is-open').find('[data-sort-trigger]').attr('aria-expanded', 'false');
+    }
+});
+
+// Закриття по клавіші Escape
+$(document).on('keydown', function (e) {
+    if (e.key === 'Escape') {
+        $('[data-sort-select]').removeClass('is-open').find('[data-sort-trigger]').attr('aria-expanded', 'false');
+    }
+});
+
+// search pagination
+
+function updatePaginationState($pagination) {
+    const $links = $pagination.find('[data-pagination-link]');
+    const activeIndex = $links.index($links.filter('.is-active'));
+
+    $pagination.find('[data-pagination-prev]').prop('disabled', activeIndex <= 0);
+    $pagination.find('[data-pagination-next]').prop('disabled', activeIndex >= $links.length - 1);
+}
+
+$(document).on('click', '[data-pagination-link]', function (e) {
+    e.preventDefault();
+    const $pagination = $(this).closest('[data-pagination]');
+
+    $pagination.find('[data-pagination-link]').removeClass('is-active');
+    $(this).addClass('is-active');
+    updatePaginationState($pagination);
+});
+
+$(document).on('click', '[data-pagination-prev], [data-pagination-next]', function () {
+    const $pagination = $(this).closest('[data-pagination]');
+    const $links = $pagination.find('[data-pagination-link]');
+    const activeIndex = $links.index($links.filter('.is-active'));
+    const isNext = $(this).is('[data-pagination-next]');
+    const targetIndex = isNext ? activeIndex + 1 : activeIndex - 1;
+
+    if (targetIndex >= 0 && targetIndex < $links.length) {
+        $links.removeClass('is-active').eq(targetIndex).addClass('is-active');
+        updatePaginationState($pagination);
+    }
+});
+
+
+
 
 
 

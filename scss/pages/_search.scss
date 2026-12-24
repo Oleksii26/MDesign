@@ -1,0 +1,373 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.search {
+
+    &_hero {
+        padding-bottom: 50px;
+        border-bottom: 1px solid rgba($color-dark, 0.4);
+    }
+
+    &_title {
+        @include font-size(40px, 25px);
+        text-align: center;
+        font-family: $font-serif;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-bottom: 90px;
+    }
+
+    &-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        margin: auto;
+        max-width: 950px;
+
+        &_field {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        &_icon {
+            position: absolute;
+            left: 20px;
+            pointer-events: none;
+            transition: $transition;
+
+        }
+
+        &_input {
+            width: 100%;
+            height: 54px;
+            padding: 0 44px 0 50px;
+            font-family: $font-serif;
+            font-weight: 400;
+            transition: $transition;
+            border: 1px solid rgba($color-dark, 0.6);
+
+            &::placeholder {
+                opacity: 1;
+            }
+
+            &:focus {
+                outline: none;
+                border-color: $color-dark;
+            }
+
+            &::-webkit-search-cancel-button {
+                -webkit-appearance: none;
+                appearance: none;
+            }
+        }
+
+        &_clear {
+            position: absolute;
+            right: 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            font-size: 20px;
+            line-height: 1;
+            color: $color-gray;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: $transition;
+
+            &:hover {
+                color: $color-dark;
+            }
+
+            &.is-visible {
+                display: flex;
+            }
+        }
+
+        &_btn {
+            @include btn($color-dark, $color-white, transparent, $color-dark, $color-dark);
+        }
+    }
+
+    &_resault {
+        padding: 50px 0 130px;
+
+        @include tablet {
+            padding: 40px 0 90px;
+        }
+
+        &_header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 60px;
+
+            @include tablet {
+                margin-bottom: 40px;
+            }
+        }
+
+        &_count {
+            font-family: $font-main;
+            font-size: $fz-btn;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba($color-dark, 0.5);
+            padding-bottom: 12px;
+
+            @include tablet {
+                padding-bottom: 10px;
+            }
+        }
+
+        .sort-select {
+            position: relative;
+            width: 180px;
+
+            &_icon {
+                fill: none !important;
+                stroke: currentColor;
+                transform: rotate(180deg);
+            }
+
+            @include tablet {
+                width: 150px;
+            }
+
+            &.is-open {
+                .sort-select_trigger {
+                    border-color: $color-dark;
+                }
+
+                .sort-select_icon {
+                    transform: rotate(0);
+
+                }
+
+                .sort-select_list {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+            }
+
+            &_label {
+                display: block;
+                font-size: $fz-btn;
+                text-transform: uppercase;
+                margin-bottom: 8px;
+            }
+
+            &_trigger {
+                width: 100%;
+                height: 40px;
+                padding: 0 14px;
+                @include flex-between;
+                gap: 10px;
+                font-family: $font-main;
+                @include font-size($fz-body, $fz-btn);
+                border: 1px solid rgba($color-dark, 0.4);
+                cursor: pointer;
+                transition: $transition;
+
+
+
+                &:hover {
+                    border-color: $color-dark;
+                }
+            }
+
+            &_icon {
+                flex-shrink: 0;
+                color: rgba($color-dark, 0.6);
+                transition: transform 0.25s ease;
+            }
+
+            &_list {
+                position: absolute;
+                top: calc(100% + 4px);
+                left: 0;
+                z-index: 20;
+                width: 100%;
+                background-color: $color-white;
+                border: 1px solid rgba($color-dark, 0.4);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-6px);
+                transition: $transition;
+            }
+
+            &_option {
+                width: 100%;
+                padding: 10px 14px;
+                text-align: left;
+                @include font-size($fz-body-mob, $fz-btn);
+                background: transparent;
+                border: none;
+                cursor: pointer;
+                transition: $transition;
+
+                &:hover,
+                &.is-active {
+                    background-color: rgba($color-dark, 0.06);
+                }
+
+                &.is-active {
+                    font-weight: 500;
+                }
+            }
+        }
+
+        &_grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px 32px;
+
+            @include tablet {
+                display: block;
+                column-count: 2;
+                column-gap: 20px;
+            }
+
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            @include tablet {
+              margin-bottom: 20px;
+            }
+
+            &_meta {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-family: $font-main;
+                flex-wrap: wrap;
+            }
+
+            &_category {
+                @include btn($bg: transparent,
+                    $color: $color-dark,
+                    $hover-bg: rgba($color-dark, 0.15),
+                    $hover-color: $color-dark,
+                    $border-color: rgba($color-dark, 0.3));
+            }
+
+            &_date {
+                opacity: 0.5;
+                font-size: 11px;
+                text-transform: uppercase;
+            }
+
+            &_title {
+                font-family: $font-serif;
+                font-weight: 400;
+                @include font-size(24px, 20px);
+                line-height: 1.3;
+                color: $color-dark;
+                @include line-clamp(4);
+                @include hover-underline(4px);
+            }
+
+            &_title-link {
+                color: inherit;
+                transition: $transition;
+
+                &:hover {
+                    opacity: 0.7;
+                }
+            }
+        }
+
+        &_footer {
+            margin-top: 40px;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            @include tablet {
+                gap: 10px;
+                justify-content: center;
+            }
+
+            &_list {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                @include tablet {
+                    gap: 4px;
+                }
+            }
+
+            &_link,
+            &_dots {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 28px;
+                height: 28px;
+                padding: 0 6px;
+                font-family: $font-serif;
+                color: rgba($color-dark, 0.7);
+                transition: $transition;
+                font-weight: 400;
+            }
+
+            &_link {
+                &:hover {
+                    color: $color-dark;
+                    background-color: rgba($color-dark, 0.05);
+                }
+
+                &.is-active {
+                    color: $color-dark;
+                    font-weight: 600;
+                    background-color: rgba($color-dark, 0.08);
+                    pointer-events: none;
+                }
+            }
+
+            &_dots {
+                user-select: none;
+            }
+
+            &_arrow {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 28px;
+                padding: 0;
+                color: $color-dark;
+                background: transparent;
+                border: none;
+                cursor: pointer;
+                transition: $transition;
+
+                &:hover:not(:disabled) {
+                    opacity: 0.6;
+                }
+
+                &:disabled {
+                    opacity: 0.25;
+                    cursor: default;
+                }
+            }
+        }
+    }
+}
