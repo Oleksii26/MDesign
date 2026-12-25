@@ -22,6 +22,7 @@ body {
   @include font-size($fz-h1, $fz-h1-mob);
   line-height: 1.2;
   text-align: center;
+  text-transform: uppercase;
 }
 
 .title-h2 {

@@ -1,0 +1,151 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.tabs-select {
+    position: relative;
+   
+    &--row {
+        margin-bottom: 60px;
+
+        .tabs-select_list {
+            @include flex-center;
+            gap: 47px;
+            font-size: $fz-middle;
+
+            @include tablet {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+        }
+    }
+
+  
+    &--col {
+        .tabs-select_list {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px; 
+
+            @include tablet {
+                align-items: stretch;
+                gap: 0;
+            }
+        }
+
+        .tabs-select_option {
+            font-size: $fz-btn; 
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+
+            @include tablet {
+                text-transform: none; 
+                letter-spacing: normal;
+            }
+        }
+    }
+
+    @include tablet {
+        width: 180px;
+        margin: 0 auto 40px;
+    }
+
+    &_trigger {
+        display: none;
+
+        @include tablet {
+            width: 100%;
+            height: 40px;
+            padding: 0 14px;
+            @include flex-between;
+            gap: 10px;
+            font-family: $font-main;
+            @include font-size($fz-body, $fz-btn);
+            background: transparent;
+            border: 1px solid rgba($color-dark, 0.4);
+            cursor: pointer;
+            transition: $transition;
+
+            &:hover {
+                border-color: $color-dark;
+            }
+        }
+    }
+
+    &_icon {
+        flex-shrink: 0;
+        fill: none !important;
+        stroke: currentColor;
+        color: rgba($color-dark, 0.6);
+        transform: rotate(180deg);
+        transition: transform 0.25s ease;
+    }
+
+    &_list {
+        @include tablet {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            z-index: 20;
+            width: 100%;
+            background-color: $color-white;
+            border: 1px solid rgba($color-dark, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: $transition;
+        }
+    }
+
+    &_option {
+        font-family: $font-main;
+        font-size: inherit;
+        color: $color-dark;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid transparent;
+        padding: 0 0 2px;
+        cursor: pointer;
+        transition: $transition;
+
+        &.is-active {
+            border-bottom-color: $color-dark;
+        }
+
+        @include tablet {
+            width: 100%;
+            padding: 10px 14px;
+            text-align: left;
+            @include font-size($fz-body-mob, $fz-btn);
+            border-bottom: none;
+
+            &:hover,
+            &.is-active {
+                background-color: rgba($color-dark, 0.06);
+            }
+
+            &.is-active {
+                font-weight: 500;
+            }
+        }
+    }
+
+    &.is-open {
+        .tabs-select_trigger {
+            border-color: $color-dark;
+        }
+
+        .tabs-select_icon {
+            transform: rotate(0);
+        }
+
+        .tabs-select_list {
+            @include tablet {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+        }
+    }
+}

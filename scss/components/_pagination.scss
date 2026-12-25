@@ -1,0 +1,83 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.pagination {
+    margin-top: 60px;
+
+    &_box {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        @include tablet {
+            gap: 10px;
+            justify-content: center;
+        }
+
+    }
+
+    &_list {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        @include tablet {
+            gap: 4px;
+        }
+    }
+
+    &_link,
+    &_dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        font-family: $font-serif;
+        color: rgba($color-dark, 0.7);
+        transition: $transition;
+        font-weight: 400;
+    }
+
+    &_link {
+        &:hover {
+            color: $color-dark;
+            background-color: rgba($color-dark, 0.05);
+        }
+
+        &.is-active {
+            color: $color-dark;
+            font-weight: 600;
+            background-color: rgba($color-dark, 0.08);
+            pointer-events: none;
+        }
+    }
+
+    &_dots {
+        user-select: none;
+    }
+
+    &_arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 28px;
+        padding: 0;
+        color: $color-dark;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: $transition;
+
+        @include hover {
+            opacity: 0.6;
+        }      
+
+        &:disabled {
+            opacity: 0.25;
+            cursor: default;
+        }
+    }
+}

@@ -83,49 +83,50 @@
             </div>
         </div>
     </div>
-    <header class="header ">
-        <div class="header_box container">
-            <div class="header_menu">
-                <button class="header_menu-btn hover-opacity" type="button" data-menu-toggle>
-                    <span class="header_menu-burger">
-                        <span></span>
-                        <span></span>
-                    </span>
-                    <span class="header_menu-text desktop">Menu</span>
-                </button>
-                <a class="header_search hover-opacity desktop" href="./search.html">
+    <header class="header">
+        <div class="container">
+            <div class="header_box ">
+                <div class="header_menu">
+                    <button class="header_menu-btn hover-opacity" type="button" data-menu-toggle>
+                        <span class="header_menu-burger">
+                            <span></span>
+                            <span></span>
+                        </span>
+                        <span class="header_menu-text desktop">Menu</span>
+                    </button>
+                    <a class="header_search hover-opacity desktop" href="./search.html">
+                        <svg width="20" height="20">
+                            <use xlink:href="./img/sprite.svg#icon-search"></use>
+                        </svg>
+                    </a>
+                </div>
+    
+                <div class="header_logo">
+                    <a class="header_logo-link" href="./index.html">
+                        <img class="header_logo-img" src="./img/logo_d.svg" alt="Logo">
+                    </a>
+                </div>
+                <div class="header_actions desktop">
+                    <div class="header_lang" data-lang-dropdown>
+                        <button class="header_lang-btn" type="button" data-lang-toggle>EN</button>
+                        <div class="header_lang-menu" data-lang-menu>
+                            <button class="header_lang-option" type="button" data-lang-value="IT">IT</button>
+                            <button class="header_lang-option" type="button" data-lang-value="RU">RU</button>
+                            <button class="header_lang-option" type="button" data-lang-value="EN"
+                                style="display: none;">EN</button>
+                        </div>
+                    </div>
+                    <a class="header_newsletter-link" href="./newsletter.html">
+                        NEWSLETTER
+                    </a>
+                </div>
+                <a class="header_search hover-opacity mobile" href="./search.html">
                     <svg width="20" height="20">
                         <use xlink:href="./img/sprite.svg#icon-search"></use>
                     </svg>
                 </a>
             </div>
-
-            <div class="header_logo">
-                <a class="header_logo-link" href="./index.html">
-                    <img class="header_logo-img" src="./img/logo_d.svg" alt="Logo">
-                </a>
-            </div>
-            <div class="header_actions desktop">
-                <div class="header_lang" data-lang-dropdown>
-                    <button class="header_lang-btn" type="button" data-lang-toggle>EN</button>
-                    <div class="header_lang-menu" data-lang-menu>
-                        <button class="header_lang-option" type="button" data-lang-value="IT">IT</button>
-                        <button class="header_lang-option" type="button" data-lang-value="RU">RU</button>
-                        <button class="header_lang-option" type="button" data-lang-value="EN"
-                            style="display: none;">EN</button>
-                    </div>
-                </div>
-                <a class="header_newsletter-link" href="./newsletter.html">
-                    NEWSLETTER
-                </a>
-            </div>
-            <a class="header_search hover-opacity mobile" href="./search.html">
-                <svg width="20" height="20">
-                    <use xlink:href="./img/sprite.svg#icon-search"></use>
-                </svg>
-            </a>
         </div>
-
     </header>
 
     <main class="main">
@@ -138,13 +139,11 @@
 
                 <form class="newsletter_form" action="#" method="post" novalidate data-newsletter-form>
                     <div class="newsletter_row">
-                        <!-- Поле Name (з прикладом стану помилки is-error) -->
                         <div class="newsletter_field">
                             <input class="newsletter_input" type="text" name="name" placeholder="Name" required>
                             <span class="newsletter_error">Please fill in this field</span>
                         </div>
 
-                        <!-- Кастомний випадаючий список Work Area -->
                         <div class="newsletter_field newsletter_select" data-select>
                             <input type="hidden" name="work_area" value="" required data-select-input>
 
@@ -169,13 +168,11 @@
                         </div>
                     </div>
 
-                    <!-- Поле E-mail -->
                     <div class="newsletter_field">
                         <input class="newsletter_input" type="email" name="email" placeholder="E-mail" required>
                         <span class="newsletter_error">Please enter a valid email</span>
                     </div>
 
-                    <!-- Кастомний чекбокс -->
                     <label class="newsletter_agree">
                         <input class="newsletter_checkbox" type="checkbox" name="agree" required>
                         <span class="newsletter_checkbox-box">

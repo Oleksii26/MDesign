@@ -1,0 +1,170 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.profiles {
+
+    padding: 60px 0 130px;
+
+    @include tablet {
+        padding: 60px 0;
+    }
+
+    &_filter {
+        position: relative;
+        margin-bottom: 60px;
+
+        @include tablet {
+            width: 180px; 
+            margin: 0 auto 40px;
+        }
+
+        &-trigger {
+            display: none;
+
+            @include tablet {
+                width: 100%;
+                height: 40px;
+                padding: 0 14px;
+                @include flex-between;
+                gap: 10px;
+                font-family: $font-main;
+                @include font-size($fz-body, $fz-btn);
+                background: transparent;
+                border: 1px solid rgba($color-dark, 0.4);
+                cursor: pointer;
+                transition: $transition;
+
+                &:hover {
+                    border-color: $color-dark;
+                }
+            }
+        }
+
+        &-icon {
+            flex-shrink: 0;
+            fill: none !important;
+            stroke: currentColor;
+            color: rgba($color-dark, 0.6);
+            transform: rotate(180deg);
+            transition: transform 0.25s ease;
+        }
+
+        &.is-open {
+            .profiles_filter-trigger {
+                border-color: $color-dark;
+            }
+
+            .profiles_filter-icon {
+                transform: rotate(0);
+            }
+
+            .profiles_header {
+                @include tablet {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+            }
+        }
+    }
+
+    &_header {
+        @include flex-center;
+        gap: 47px;
+        font-size: $fz-middle;
+
+        @include tablet {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            z-index: 20;
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            background-color: $color-white;
+            border: 1px solid rgba($color-dark, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: $transition;
+        }
+
+        &-option {
+            font-family: $font-main;
+            font-size: inherit;
+            color: $color-dark;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid transparent;
+            padding: 0;
+            cursor: pointer;
+            transition: $transition;
+
+            &.is-active {
+                border-bottom-color: $color-dark;
+            }
+
+            @include tablet {
+                width: 100%;
+                padding: 10px 14px;
+                text-align: left;
+                @include font-size($fz-body-mob, $fz-btn);
+                border-bottom: none;
+
+                &:hover,
+                &.is-active {
+                    background-color: rgba($color-dark, 0.06);
+                }
+
+                &.is-active {
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+   
+
+    &_grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 60px 32px;
+
+        @include tablet {
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+    }
+
+    &_card {
+        @include flex-col(20px);
+
+        img {
+            aspect-ratio: 4/3;
+        }
+
+        &-title {
+            @include font-size($fz-card-main, 22px);
+            font-size: $fz-card-main;
+            text-transform: uppercase;
+            transition: $transition;
+            text-decoration: underline;
+            text-decoration-color: transparent;
+        }
+
+        &:hover {
+            .profiles_card-title {
+                text-decoration-color: $color-dark;
+            }
+        }
+
+        &-text {
+            font-size: $fz-btn;
+        }
+
+        &-tags {
+            font-size: 11px;
+            color: rgba($color-dark, 0.5);
+        }
+    }
+}

@@ -1,7 +1,12 @@
 @use '../base/mixins' as *;
 @use '../base/variables' as *;
 
-.stories {   
+.stories {
+    padding-top: 120px;
+
+    @include tablet {
+        padding-top: 60px;
+    }
 
     &_grid {
         display: grid;
@@ -172,7 +177,7 @@
         line-height: 1.3;
 
         @include hover-underline(2px);
-        @include line-clamp(4);        
+        @include line-clamp(4);
 
         &.main-title {
             display: block;

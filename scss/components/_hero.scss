@@ -2,12 +2,12 @@
 @use '../base/variables' as *;
 
 .hero {
-    padding: 42px 20px 120px;
+    padding: 42px 20px 0;
 
     &_navigation {
         display: flex;
         gap: 47px;
-        margin:0 auto 100px;
+        margin: 0 auto 100px;
         justify-content: center;
 
         @include tablet {
@@ -23,11 +23,15 @@
         }
 
     }
+
     @include tablet {
-        padding: 40px 20px 60px;
+        padding: 40px 20px 0;
     }
 
-
+    &_semi {
+        padding-bottom: 50px;
+        border-bottom: 1px solid rgba($color-dark, 0.4);
+    }
 
     &_link {
         font-size: $fz-btn;
@@ -36,6 +40,25 @@
         &.active {
             border-bottom: 2px solid $color-dark;
             padding-bottom: 6px;
+        }
+    }
+
+    &_text {
+        @include font-size($fz-body-mob, $fz-middle);
+        margin-top: 22px;
+        text-align: center;
+    }
+
+    &_crumbs {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        font-size: $fz-btn;
+        opacity: 0.5;
+        margin: 40px auto 30px;
+
+        @include tablet {
+            margin: 0 auto 30px;
         }
     }
 }

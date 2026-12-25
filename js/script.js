@@ -393,14 +393,14 @@ $(document).on('click', '[data-sort-option]', function () {
     $select.removeClass('is-open').find('[data-sort-trigger]').attr('aria-expanded', 'false');
 });
 
-// Закриття при кліку поза селектом
+
 $(document).on('click', function (e) {
     if (!$(e.target).closest('[data-sort-select]').length) {
         $('[data-sort-select]').removeClass('is-open').find('[data-sort-trigger]').attr('aria-expanded', 'false');
     }
 });
 
-// Закриття по клавіші Escape
+
 $(document).on('keydown', function (e) {
     if (e.key === 'Escape') {
         $('[data-sort-select]').removeClass('is-open').find('[data-sort-trigger]').attr('aria-expanded', 'false');
@@ -438,6 +438,48 @@ $(document).on('click', '[data-pagination-prev], [data-pagination-next]', functi
         updatePaginationState($pagination);
     }
 });
+
+// profile select
+
+$(document).on('click', '[data-tabs-trigger]', function (e) {
+    e.stopPropagation();
+    const $select = $(this).closest('[data-tabs-select]');
+    const isOpen = $select.hasClass('is-open');
+
+    $('[data-tabs-select]').removeClass('is-open').find('[data-tabs-trigger]').attr('aria-expanded', 'false');
+
+    if (!isOpen) {
+        $select.addClass('is-open');
+        $(this).attr('aria-expanded', 'true');
+    }
+});
+
+$(document).on('click', '[data-tabs-option]', function () {
+    const $option = $(this);
+    const $select = $option.closest('[data-tabs-select]');
+    const value = $option.data('value');
+    const label = $option.text().trim();
+
+    $select.find('[data-tabs-current]').text(label);
+    $select.find('[data-tabs-input]').val(value).trigger('change');
+    $select.find('[data-tabs-option]').removeClass('is-active');
+    $option.addClass('is-active');
+
+    $select.removeClass('is-open').find('[data-tabs-trigger]').attr('aria-expanded', 'false');
+});
+
+$(document).on('click', function (e) {
+    if (!$(e.target).closest('[data-tabs-select]').length) {
+        $('[data-tabs-select]').removeClass('is-open').find('[data-tabs-trigger]').attr('aria-expanded', 'false');
+    }
+});
+
+$(document).on('keydown', function (e) {
+    if (e.key === 'Escape') {
+        $('[data-tabs-select]').removeClass('is-open').find('[data-tabs-trigger]').attr('aria-expanded', 'false');
+    }
+});
+
 
 
 
